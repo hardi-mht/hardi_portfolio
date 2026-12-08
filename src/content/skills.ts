@@ -1,55 +1,26 @@
 /**
- * Filter buckets for the skills section.
+ * The tech stack, as tabs rather than as cards.
  *
- * The plan called for seven pills, but "Languages" would then have had to sit
- * under Frontend, and PHP is not a frontend language. Eight pills still fit on
- * one row at desktop width, so accuracy wins over the round number.
+ * One tab, one flat list of technologies — the section reads as a shelf of
+ * marks you recognise, not as eleven boxes of text. The old shape grouped the
+ * same items under labels like "Architecture" and "Authentication", which the
+ * tile layout has no room for and the tab name already implies.
+ *
+ * Two rules hold this file together:
+ *   - The first tab is what the section shows on arrival.
+ *   - No tab goes past eight items, because the grid is eight wide and every
+ *     tab is meant to land on a single row.
  */
-export const SKILL_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "ai", label: "AI" },
-  { id: "languages", label: "Languages" },
-  { id: "frontend", label: "Frontend" },
-  { id: "backend", label: "Backend" },
-  { id: "data", label: "Data" },
-  { id: "cloud", label: "Cloud" },
-  { id: "practice", label: "Practice" },
-] as const;
-
-export type SkillFilter = Exclude<
-  (typeof SKILL_FILTERS)[number]["id"],
-  "all"
->;
-
-export type SkillGroup = {
+export type SkillTab = {
   id: string;
   label: string;
-  /** Which pill reveals this card. "all" is handled by the component. */
-  filter: SkillFilter;
   items: string[];
-  /** Highlighted groups get the accent treatment in the grid. */
-  primary?: boolean;
 };
 
-export const skills: SkillGroup[] = [
-  {
-    id: "ai",
-    label: "AI & Automation",
-    filter: "ai",
-    primary: true,
-    items: [
-      "LLM Integration",
-      "AI Agents (ReAct)",
-      "RAG (Qdrant)",
-      "Prompt Engineering",
-      "OpenAI / Claude / Grok APIs",
-      "Workflow Automation",
-    ],
-  },
+export const SKILL_TABS: SkillTab[] = [
   {
     id: "frontend",
     label: "Frontend",
-    filter: "frontend",
     items: [
       "React.js",
       "Next.js",
@@ -64,57 +35,55 @@ export const skills: SkillGroup[] = [
   {
     id: "backend",
     label: "Backend",
-    filter: "backend",
-    items: ["Node.js", "Express.js"],
+    items: [
+      "Node.js",
+      "Express.js",
+      "PHP",
+      "REST APIs",
+      "Third-party integrations",
+      "JWT",
+      "OAuth",
+    ],
   },
   {
-    id: "databases",
-    label: "Databases",
-    filter: "data",
+    id: "database",
+    label: "Database",
     items: ["MySQL", "MSSQL", "MongoDB"],
   },
   {
-    id: "languages",
-    label: "Languages",
-    filter: "languages",
-    items: ["JavaScript", "TypeScript", "PHP"],
+    id: "ai",
+    label: "AI",
+    items: [
+      "LLM Integration",
+      "AI Agents (ReAct)",
+      "RAG (Qdrant)",
+      "Prompt Engineering",
+      "OpenAI / Claude / Grok APIs",
+      "Workflow Automation",
+    ],
   },
   {
     id: "cloud",
-    label: "Cloud & DevOps",
-    filter: "cloud",
+    label: "Cloud",
     items: ["AWS EC2", "S3", "Lambda", "API Gateway", "Cognito", "SNS", "SES"],
   },
   {
-    id: "architecture",
-    label: "Architecture",
-    filter: "practice",
-    primary: true,
-    items: ["Microservices", "REST APIs", "System Design"],
+    id: "cms",
+    label: "CMS/Ecommerce",
+    items: ["WordPress", "Shopify"],
   },
   {
-    id: "apis",
-    label: "APIs",
-    filter: "backend",
-    items: ["RESTful APIs", "Third-party integrations"],
+    id: "pm",
+    label: "Project Management",
+    items: ["Jira", "Slack", "Asana", "Trello"],
   },
   {
-    id: "auth",
-    label: "Authentication",
-    filter: "backend",
-    items: ["JWT", "OAuth"],
+    id: "practice",
+    label: "Practice",
+    items: ["Microservices", "System Design"],
   },
-  // {
-  //   id: "tools",
-  //   label: "Tools",
-  //   filter: "practice",
-  //   items: ["Git", "Postman", "VS Code", "DBeaver", "Azure DevOps", "GitHub Actions"],
-  // },
-  // {
-  //   id: "practices",
-  //   label: "Practices",
-  //   filter: "practice",
-  //   items: ["Scrum", "Code Reviews"],
-  // },
-
 ];
+
+// A "Tools" group is still sitting out of this list, carried over from the
+// card version: Git, Postman, VS Code, DBeaver, Azure DevOps, GitHub Actions.
+// It was cut when the section was cards and there were too many of them.

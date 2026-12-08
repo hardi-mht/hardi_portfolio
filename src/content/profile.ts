@@ -2,20 +2,26 @@
 export type HookSegment = { text: string; accent?: boolean };
 
 export const profile = {
-  name: "Hardi Mehta",
+  name: "Hardi Shah",
   firstName: "Hardi",
-  lastName: "Mehta",
-  initials: "HM",
-  title: "Senior Software Engineer",
+  lastName: "Shah",
+  initials: "HS",
+  /** The hero line, as it reads on the page. */
+  title: "Freelance | Full-Stack Engineer",
+  /** Same role without the separator — for <title> and OG, where a pipe
+   *  next to the em dash in `Name — Role` reads as broken punctuation. */
+  titleShort: "Freelance Full-Stack Engineer",
   location: "Ahmedabad, Gujarat, India",
   locationShort: "Ahmedabad, India",
+  // Address and profile URL are identifiers, not the display name — they
+  // stay as they are until the accounts behind them change.
   email: "hardi.mht45@gmail.com",
   phone: "+91 74350 84418",
-  linkedin: "https://www.linkedin.com/in/hardi-mehta/",
+  linkedin: "https://www.linkedin.com/in/hardi-mehta-a60947146",
   /** Left empty until the real profile exists — the hero hides the icon
    *  rather than linking somewhere invented. */
   github: "",
-  resumePath: "/HardiMehta_Resume.pdf",
+  resumePath: "/HardiShah_Resume.pdf",
   yearsExperience: "5+",
 
   /**
@@ -28,12 +34,14 @@ export const profile = {
    */
   hook: [
     { text: "I build " },
+    { text: "AI and automation", accent: true },
+    { text: " for clients across the UAE, US, UK and India — and " },
     { text: "web applications", accent: true },
-    { text: " end to end — the interface, the API, and the infrastructure underneath. Five years with " },
-    { text: "React, Node.js and the MERN stack", accent: true },
-    { text: ", and the " },
-    { text: "AI features", accent: true },
-    { text: " that increasingly live inside them." },
+    {
+      text: " end to end, from the interface to the infrastructure underneath. ",
+    },
+    { text: "More than five years", accent: true },
+    { text: " of professional experience in web design and development." },
   ] as HookSegment[],
 
   /** One line under the About heading — and it has to stay one line. */
@@ -41,14 +49,16 @@ export const profile = {
 
   /** The career-vision card. Segments, same as `hook`. */
   careerVision: [
-    { text: "Five years building and scaling production web applications on " },
-    { text: "React, Node.js and the MERN stack", accent: true },
     {
-      text: " — multi-tenant SaaS platforms, e-commerce systems, RESTful APIs, third-party integrations and the AWS infrastructure underneath. I drive architecture decisions, review the work that ships, and mentor the engineers around me. I also build ",
+      text: "Building practical systems that solve real problems has always pulled me in — and curiosity kept pulling me deeper into how ",
     },
-    { text: "AI into products", accent: true },
+    { text: "software, AI and everyday business workflows", accent: true },
     {
-      text: " where it earns its place — LLM tool-calling, retrieval and agent loops — as part of the same stack rather than a separate specialism.",
+      text: " come together. Five years of building products and leading technical work taught me that the best solutions aren’t the most elaborate ones: they start with understanding how the work really happens, and build only what helps. So I turn slow manual routines, messy processes and clunky software into ",
+    },
+    { text: "systems that save time and move the needle", accent: true },
+    {
+      text: " — workflow automation, AI assistants, document processing and the custom tools a business actually runs on. The stack underneath is React, Node.js and the MERN stack, on AWS.",
     },
   ] as HookSegment[],
 
@@ -60,10 +70,10 @@ export const profile = {
   quickFacts: [
     { icon: "code", text: "Clean, maintainable code the next person can change safely" },
     { icon: "layers", text: "Comfortable across the stack — React through Node to AWS" },
-    { icon: "users", text: "Mentor junior engineers and run technical interviews" },
-    { icon: "compass", text: "Drive architecture decisions and review what ships" },
-    { icon: "sparkles", text: "Build AI features into products where they earn their place" },
-    { icon: "handshake", text: "Open to contract, freelance and full-time work" },
+    { icon: "users", text: "Mentored junior engineers and ran technical interviews" },
+    { icon: "compass", text: "Start with how the work really happens, then build only what helps" },
+    { icon: "sparkles", text: "Untangle bottlenecks — automation, AI assistants, document processing" },
+    { icon: "handshake", text: "Freelance, agency and full-time work all welcome" },
   ] as const,
 
   /** The three beats of the About arc — headings are what the page shows. */
@@ -80,8 +90,8 @@ export const profile = {
     },
     {
       label: "03 / PRACTICE",
-      heading: "Decisions, reviews, mentorship.",
-      body: "I drive technical decision-making and architecture direction within the team, review pull requests, enforce code quality standards, and mentor junior engineers — including running technical interviews. Domains: SaaS, FinOps, and e-commerce.",
+      heading: "Discovery first, then build.",
+      body: "I start where the work actually happens — watching the routine, finding the bottleneck — then build only what moves it forward. Inside a team that meant driving architecture, reviewing pull requests and mentoring junior engineers; for clients it means scoping the problem before writing a line of the system. Domains: SaaS, FinOps, and e-commerce.",
     },
   ],
 } as const;

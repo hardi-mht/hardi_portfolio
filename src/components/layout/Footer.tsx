@@ -13,11 +13,16 @@ import { LinkedInIcon, GitHubIcon } from "@/components/ui/BrandIcons";
  * also renders on the experience and project pages, where a bare hash would
  * look for a section that is not there.
  */
+/**
+ * Same order as the page. Experience points at the full-history page rather
+ * than the homepage anchor — down here, someone reaching for "Experience"
+ * has already scrolled past the strip of names and wants the long version.
+ */
 const links = [
-  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Work" },
   { href: "/#services", label: "Services" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#projects", label: "Projects" },
+  { href: "/#about", label: "About" },
+  { href: "/experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
 ];
 

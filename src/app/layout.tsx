@@ -34,20 +34,21 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "700"],
 });
 
-const siteUrl = "https://hardimehta.dev";
+const siteUrl = "https://hardi.neelshah.co";
 const description =
   "Web developer with 5+ years building and scaling applications with React, Node.js and the MERN stack — SaaS platforms, REST APIs and AWS infrastructure. Available for contract, freelance and full-time work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — ${profile.title}`,
+    default: `${profile.name} — ${profile.titleShort}`,
     template: `%s — ${profile.name}`,
   },
   description,
   keywords: [
-    "Hardi Mehta",
-    "Senior Software Engineer",
+    "Hardi Shah",
+    "Full-Stack Engineer",
+    "Freelance developer",
     "Agentic AI",
     "LLM tool-calling",
     "RAG",
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: profile.name,
-    title: `${profile.name} — ${profile.title}`,
+    title: `${profile.name} — ${profile.titleShort}`,
     description,
   },
   twitter: {

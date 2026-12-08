@@ -251,6 +251,20 @@
   color: transparent;
 }
 
+/*
+ * A horizontally scrollable strip with no scrollbar drawn.
+ *
+ * The tech-stack tabs overflow on a phone, and the native bar lands exactly
+ * where the active tab's underline goes — so the underline, which is the only
+ * thing telling you which tab you are on, disappears behind it.
+ */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Anyone who asks for less motion gets a static, fully readable page. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -294,5 +308,74 @@
   100% {
     transform: scaleX(1);
     opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Moving "worked with" strip.
+
+   The track holds the list twice and travels exactly -50%, so the moment the
+   first copy leaves the frame the second is sitting where it started and the
+   loop is seamless. Duplicating in markup rather than cloning in JS keeps the
+   strip working before hydration and on a page with scripting off.
+
+   The mask fades both ends instead of a hard clip, so names enter and leave
+   rather than being chopped at the edge.
+   --------------------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: var(--marquee-gap, 3rem);
+  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+}
+
+/* Hovering holds a name still long enough to read it. */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Anyone who asked for less motion gets the names as a static wrapped row.
+   The global reduce rule only collapses the duration, which would leave the
+   track parked at -50% with its leading names cut off the left edge. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* One copy is enough when nothing moves; the survivor wraps onto as many
+     lines as the names need. */
+  .marquee-track > [data-marquee-copy="duplicate"] {
+    display: none;
+  }
+
+  .marquee-track > [data-marquee-copy] {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

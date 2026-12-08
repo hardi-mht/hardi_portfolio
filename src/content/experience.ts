@@ -10,6 +10,8 @@ export type Company = {
   id: string;
   company: string;
   note?: string;
+  /** Live site, when the company has one. Rendered as a link on the name. */
+  url?: string;
   location: string;
   start: string;
   end: string;
@@ -19,13 +21,57 @@ export type Company = {
 
 export const experience: Company[] = [
   {
+    id: "codedharma",
+    company: "CodeDharma",
+    note: "Discovery-led AI & automation partner",
+    url: "https://codedharma.com",
+    location: "Ahmedabad, India · Remote",
+    start: "Nov 2026",
+    end: "Present",
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "Postgres", "LLM APIs", "AWS"],
+    roles: [
+      {
+        title: "Founder",
+        start: "Nov 2026",
+        end: "Present",
+        current: true,
+        bullets: [
+          "AI and automation built around how a business actually works — time spent where the work happens, then only what moves it forward gets built",
+          "Run discovery, architecture and delivery end to end, from the first conversation to the system running in production",
+          "Building Splizo, a shared household finance tracker, as the practice’s own product",
+        ],
+      },
+    ],
+  },
+  {
+    id: "independent",
+    company: "Independent",
+    note: "Freelance engagements",
+    location: "Remote",
+    start: "Sep 2026",
+    end: "Present",
+    stack: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "LLM APIs", "AWS"],
+    roles: [
+      {
+        title: "Freelance Full-Stack Engineer",
+        start: "Sep 2026",
+        end: "Present",
+        current: true,
+        bullets: [
+          "Deliver agentic AI automation and full-stack web work for clients across the UAE, US, UK, EU and India",
+          "Work directly with founders and product owners — scoping the problem, then building and shipping the system that solves it",
+        ],
+      },
+    ],
+  },
+  {
     id: "appventory",
     company: "AppVentory",
     note: "formerly Coachbar",
     location: "Ahmedabad, India",
     start: "Feb 2024",
     end: "Sep 2026",
-    stack: ["React", "Node.js", "MongoDB", "Redis", "Qdrant", "AWS", "LLM APIs"],
+    stack: ["React", "Node.js", "SQL", "Redis", "Qdrant", "AWS", "LLM APIs"],
     roles: [
       {
         title: "Senior Software Engineer",
@@ -144,4 +190,34 @@ export const education: Education[] = [
     end: "Jul 2018",
     score: "CGPA 9.87",
   },
+];
+
+/**
+ * The names on the homepage's moving "worked with" strip.
+ *
+ * Written out rather than derived from `experience`, because the strip answers
+ * a different question. `experience` is a role history — employers only, under
+ * the legal name. The strip is a list of names a visitor might recognise, so
+ * it mixes employers with the freelance clients whose work is in `projects`
+ * (TheFifthCusp, AChosenson).
+ *
+ * AutoDAP and Gateway Group are one engagement listed twice, on purpose: the
+ * role history files it under the subsidiary that signed the contract, and
+ * the parent is the name more people know. No "Freelance" entry — it names a
+ * working arrangement rather than anyone you could have heard of, and the
+ * clients it covers are already on the strip under their own names.
+ *
+ * Deliberately not links. A strip of moving link targets is a hazard to hit
+ * and a row of underlines to read; the clients here already have a project
+ * page each, and the employers are one click away under "Full history".
+ */
+export const workedWith: string[] = [
+  "CodeDharma",
+  "AppVentory",
+  "TheFifthCusp",
+  "AChosenson",
+  "AutoDAP",
+  "Gateway Group",
+  "Navpad Infotech",
+  "Leeway Softech",
 ];

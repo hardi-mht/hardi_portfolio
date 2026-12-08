@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/ui/BackLink";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects } from "@/content/projects";
+import { projects, projectLabel } from "@/content/projects";
 import { Chip } from "@/components/ui/Chip";
 import { Footer } from "@/components/layout/Footer";
 
@@ -24,6 +24,29 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+/** The repeated shape of every list section in the case study below. */
+function Points({ heading, items }: { heading: string; items: string[] }) {
+  return (
+    <section className="mt-12">
+      <h2 className="mono-label">{heading}</h2>
+      <ul className="mt-5 space-y-4">
+        {items.map((item) => (
+          <li
+            key={item}
+            className="relative border-l border-border pl-6 leading-relaxed text-muted text-pretty"
+          >
+            <span
+              aria-hidden
+              className="absolute top-[0.55em] -left-[3.5px] size-[7px] rounded-full bg-accent"
+            />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default async function ProjectPage({ params }: Params) {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
@@ -33,18 +56,23 @@ export default async function ProjectPage({ params }: Params) {
     <>
       <main className="gutter pt-32 pb-24">
         <article className="mx-auto max-w-3xl">
-          <Link
-            href="/#projects"
+          <BackLink
+            fallbackHref="/#projects"
             className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.16em] text-muted uppercase transition-colors hover:text-accent"
           >
             <ArrowLeft aria-hidden className="size-3.5" />
-            All projects
-          </Link>
+            All work
+          </BackLink>
 
           <header className="mt-10">
-            <p className="mono-label">
-              {project.context} · {project.year}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="rounded-md bg-accent/10 px-2.5 py-1 font-mono text-[0.625rem] font-bold tracking-[0.14em] text-accent uppercase">
+                {projectLabel(project)}
+              </span>
+              <p className="mono-label">
+                {project.setting} · {project.year}
+              </p>
+            </div>
             <h1 className="mt-4 text-display-md font-bold text-balance">
               {project.title}
             </h1>
@@ -54,28 +82,31 @@ export default async function ProjectPage({ params }: Params) {
             <p className="mt-6 font-mono text-sm text-accent">{project.role}</p>
           </header>
 
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.imageAlt ?? ""}
+              width={1440}
+              height={810}
+              className="mt-10 w-full rounded-2xl border border-border"
+            />
+          ) : null}
+
           <section className="mt-14">
+            <h2 className="mono-label">Context</h2>
+            <p className="mt-4 leading-relaxed text-muted text-pretty">
+              {project.context}
+            </p>
+          </section>
+
+          <section className="mt-12">
             <h2 className="mono-label">The problem</h2>
             <p className="mt-4 text-lead text-pretty">{project.problem}</p>
           </section>
 
-          <section className="mt-12">
-            <h2 className="mono-label">What I did</h2>
-            <ul className="mt-5 space-y-4">
-              {project.approach.map((item) => (
-                <li
-                  key={item}
-                  className="relative border-l border-border pl-6 leading-relaxed text-muted text-pretty"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute top-[0.55em] -left-[3.5px] size-[7px] rounded-full bg-accent"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Points heading="Architecture & solution" items={project.approach} />
+          <Points heading="Results" items={project.results} />
+          <Points heading="Learnings" items={project.learnings} />
 
           <section className="mt-12">
             <h2 className="mono-label">Built with</h2>
@@ -105,13 +136,22 @@ export default async function ProjectPage({ params }: Params) {
             </section>
           ) : null}
 
+          {/* A plain anchor, not next/link, and that is the point.
+              next/link turns this into a client-side route change: the
+              homepage mounts, the scroll engine's arrival handler fires and
+              scrolls to #contact — and then the lazy project images and the
+              pinned About sequence finish laying out underneath it, pushing
+              contact a couple of thousand pixels further down the page. The
+              visitor is left in the middle of nowhere. A real navigation
+              lets the page settle before the handler gives up, which is why
+              the nav and footer have always used anchors for "/#id". */}
           <div className="mt-16 border-t border-border pt-8">
-            <Link
+            <a
               href="/#contact"
               className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-mono text-xs font-bold tracking-[0.16em] text-on-accent uppercase transition-opacity hover:opacity-90"
             >
-              Hire me
-            </Link>
+              Contact me
+            </a>
           </div>
         </article>
       </main>

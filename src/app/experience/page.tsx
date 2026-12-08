@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { BackLink } from "@/components/ui/BackLink";
 import { experience, education } from "@/content/experience";
 import { Chip } from "@/components/ui/Chip";
 import { Footer } from "@/components/layout/Footer";
@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Full role history — AppVentory, and the companies before it: ownership, architecture decisions and the systems other people build on.",
+    "Full role history — CodeDharma, freelance client work, AppVentory and the companies before them: ownership, architecture decisions and the systems other people build on.",
 };
 
 /**
@@ -21,13 +21,13 @@ export default function ExperiencePage() {
     <>
       <main className="gutter pt-32 pb-24">
         <div className="mx-auto max-w-4xl">
-          <Link
-            href="/#experience"
+          <BackLink
+            fallbackHref="/#experience"
             className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.16em] text-muted uppercase transition-colors hover:text-accent"
           >
             <ArrowLeft aria-hidden className="size-3.5" />
             Back
-          </Link>
+          </BackLink>
 
           <h1 className="mt-10 text-display-md font-bold text-balance">
             Full history.
@@ -40,7 +40,21 @@ export default function ExperiencePage() {
                 className="ruled grid gap-6 pt-8 md:grid-cols-[minmax(0,14rem)_1fr] md:gap-10"
               >
                 <div className="md:sticky md:top-28 md:self-start">
-                  <h2 className="text-xl font-bold">{company.company}</h2>
+                  <h2 className="text-xl font-bold">
+                    {company.url ? (
+                      <a
+                        href={company.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-baseline gap-1.5 transition-colors hover:text-accent"
+                      >
+                        {company.company}
+                        <ArrowUpRight aria-hidden className="size-4" />
+                      </a>
+                    ) : (
+                      company.company
+                    )}
+                  </h2>
                   {company.note ? (
                     <p className="mt-1 font-mono text-xs text-muted">
                       {company.note}

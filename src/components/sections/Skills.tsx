@@ -1,21 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { skills, SKILL_FILTERS } from "@/content/skills";
-import { logoFor } from "@/content/technologies";
+import { SKILL_TABS } from "@/content/skills";
+import { TechMark } from "@/components/ui/TechMark";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 
 /**
- * Eleven skill groups behind eight filter pills.
+ * The stack as a shelf of marks behind a row of tabs.
  *
- * Every card stays mounted and non-matching ones are hidden, rather than the
- * list being filtered down to a new array. Remounting would re-trigger the
- * scroll reveal on every pill press, so each click would fade the whole grid
- * back in — which looks broken once you have clicked twice.
+ * Only the active tab's tiles are in the DOM. The card version kept every
+ * group mounted and hid the non-matching ones, because remounting re-fired
+ * the scroll reveal and every click faded the whole grid back in — these
+ * tiles carry no reveal, so there is nothing to re-fire and swapping them is
+ * instant.
  */
 export function Skills() {
-  const [active, setActive] = useState<string>("all");
+  const [active, setActive] = useState(SKILL_TABS[0].id);
+  const tab = SKILL_TABS.find((t) => t.id === active) ?? SKILL_TABS[0];
 
   return (
     <section id="skills" className="section-shell gutter">
@@ -23,93 +25,59 @@ export function Skills() {
         <SectionHeading
           label="Tech stack"
           title="Technologies I work with."
-          intro="Eleven areas, filtered however you want to read them."
+          intro="Eight areas, from the apps I build down to the things that run them."
         />
 
-        {/* ---------------- Filter pills ---------------- */}
-        <div
-          role="tablist"
-          aria-label="Filter skills by area"
-          className="mt-10 flex flex-wrap gap-2"
-        >
-          {SKILL_FILTERS.map((filter) => {
-            const selected = active === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActive(filter.id)}
-                data-cursor="hover"
-                className={cn(
-                  "rounded-full border px-4 py-2 font-mono text-[0.6875rem] tracking-[0.14em] uppercase transition-colors",
-                  selected
-                    ? "border-accent bg-accent text-on-accent"
-                    : "border-border text-muted hover:border-accent/50 hover:text-accent",
-                )}
-              >
-                {filter.label}
-              </button>
-            );
-          })}
+        {/* ---------------- Tabs ---------------- */}
+        <div className="no-scrollbar mt-10 -mb-px overflow-x-auto border-b border-border">
+          <div role="tablist" aria-label="Filter technologies by area" className="flex gap-7">
+            {SKILL_TABS.map((item) => {
+              const selected = item.id === active;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="tech-grid"
+                  onClick={() => setActive(item.id)}
+                  data-cursor="hover"
+                  className={cn(
+                    "shrink-0 border-b-2 pb-3 text-sm font-semibold whitespace-nowrap transition-colors",
+                    selected
+                      ? "border-accent text-accent"
+                      : "border-transparent text-muted hover:text-text",
+                  )}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* ---------------- Category cards ---------------- */}
-        <ul data-reveal-group className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {skills.map((group) => {
-            const shown = active === "all" || active === group.filter;
-            return (
-              <li
-                key={group.id}
-                data-reveal="fade"
-                hidden={!shown}
-                className={cn(
-                  "panel card-hover rounded-2xl p-6",
-                  group.primary && "border-accent/30",
-                )}
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3
-                    className={cn(
-                      "font-semibold",
-                      group.primary && "text-accent",
-                    )}
-                  >
-                    {group.label}
-                  </h3>
-                  <span className="font-mono text-[0.625rem] tracking-[0.12em] text-muted uppercase">
-                    {group.items.length} tech
-                  </span>
-                </div>
-
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => {
-                    const logo = logoFor(item);
-                    return (
-                      <li
-                        key={item}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2.5 py-1.5 text-xs"
-                      >
-                        {logo ? (
-                          <img
-                            src={logo}
-                            alt=""
-                            aria-hidden
-                            width={14}
-                            height={14}
-                            loading="lazy"
-                            className="size-3.5 object-contain"
-                          />
-                        ) : null}
-                        {item}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-            );
-          })}
+        {/* ---------------- Tiles ---------------- */}
+        <ul
+          id="tech-grid"
+          // Eight columns, because the longest tab holds eight technologies
+          // and every tab is meant to sit on one row. The column gap is tight
+          // on purpose — the tiles are already separated by their own white
+          // space, and a wide gap is what pushed the eighth one onto a second
+          // row. The min-height holds that single row so the page does not
+          // jump when you move from Frontend to Database.
+          className="mt-12 grid min-h-[7.5rem] grid-cols-3 gap-x-1 gap-y-8 sm:grid-cols-6 lg:grid-cols-8"
+        >
+          {tab.items.map((item) => (
+            <li
+              key={item}
+              className="group flex flex-col items-center gap-2.5 px-1 text-center"
+            >
+              <TechMark name={item} />
+              <span className="text-[0.6875rem] leading-snug font-medium text-pretty">
+                {item}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

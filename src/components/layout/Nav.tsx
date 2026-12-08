@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 // The resume opens in a tab rather than downloading: a visitor reads it
 // immediately instead of acquiring a file they may never open, and the same
 // URL can be shared on its own — whoever gets it can see the domain it came
@@ -10,27 +11,38 @@ import { profile } from "@/content/profile";
 import { cn } from "@/lib/cn";
 
 /**
- * No "Home" entry: the HM. logo already links to the top and is the first
+ * No "Home" entry: the HS. logo already links to the top and is the first
  * thing anyone reaches for, so a Home tab would spend one of the few slots
  * in the bar on a destination that is already covered.
  */
+/**
+ * In page order, so the chip that lights up moves left to right as you
+ * scroll. A bar that jumps backwards on the way down reads as broken.
+ *
+ * No Experience chip. Experience and About are one section now, and giving
+ * the same block two stops meant the spy had to pick a winner — the second
+ * chip lit only in the sliver below the one anchor and above the next
+ * section, which looked like a bug.
+ */
 const links = [
-  { id: "about", label: "About" },
+  // "Work" rather than "Projects": shorter in a bar that is tight at 1024px,
+  // and it covers the client engagements in there as well as the side builds.
+  // The id still matches the section — only the chip reads differently.
+  { id: "projects", label: "Work" },
   { id: "services", label: "Services" },
   { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "education", label: "Education" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
 export function Nav() {
+  const pathname = usePathname();
   const [active, setActive] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  // Eight links need 1024px to sit in a row, so below that they live behind a
-  // button. Without it the whole of tablet and mobile had no navigation at
+  // The bar needs 1024px to sit in a row, so below that the links live behind
+  // a button. Without it the whole of tablet and mobile had no navigation at
   // all — a logo and a Hire me button, and nothing else.
   useEffect(() => {
     if (!open) return;
@@ -50,16 +62,42 @@ export function Nav() {
     };
   }, [open]);
 
+  /**
+   * Scroll spy.
+   *
+   * Keyed on `pathname`, which is load-bearing rather than tidy. This nav
+   * lives in the root layout, so it does NOT remount when a visitor opens
+   * /experience or /projects/<id> and comes back — but the homepage
+   * sections do. With an empty dependency array the observer went on watching
+   * the detached nodes from the first mount, never fired again, and left the
+   * pill frozen on whichever section the visitor had clicked away from.
+   * Re-running on navigation rebinds it to the sections now in the document.
+   *
+   * The `scrolled` listener is on `window`, so it survives all of that and is
+   * deliberately set up alongside rather than in an effect of its own.
+   */
   useEffect(() => {
     const sections = links
       .map((l) => document.getElementById(l.id))
       .filter((el): el is HTMLElement => Boolean(el));
 
     // A band across the middle of the viewport decides what counts as "here".
+    //
+    // The callback only receives sections whose state CHANGED, so it cannot
+    // answer "what is on screen now" on its own — reading it directly meant
+    // scrolling out of the last section left the pill on it. The running set
+    // is the answer; `links.find` then resolves ties in document order, and
+    // an empty set clears the pill (correct above About and below Contact,
+    // neither of which is a nav stop).
+    const onScreen = new Set<string>();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) setActive(visible[0].target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) onScreen.add(entry.target.id);
+          else onScreen.delete(entry.target.id);
+        }
+        setActive(links.find((l) => onScreen.has(l.id))?.id ?? null);
       },
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
     );
@@ -73,7 +111,7 @@ export function Nav() {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <header

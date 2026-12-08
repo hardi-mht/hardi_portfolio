@@ -37,16 +37,12 @@ export const technologies: Technology[] = [
   tech("Express", "express/express-original", ["Express.js"]),
   tech("MongoDB", "mongodb/mongodb-original"),
   tech("MySQL", "mysql/mysql-original"),
+  tech("MSSQL", "microsoftsqlserver/microsoftsqlserver-plain"),
   tech("Redis", "redis/redis-original"),
-  tech("AWS", "amazonwebservices/amazonwebservices-original-wordmark", [
-    "AWS EC2",
-    "S3",
-    "Lambda",
-    "API Gateway",
-    "Cognito",
-    "SNS",
-    "SES",
-  ]),
+  // The individual AWS services deliberately do NOT alias to this mark. Seven
+  // identical wordmarks in a row reads as a rendering bug, not as a stack, so
+  // each service carries its own glyph in TechMark instead.
+  tech("AWS", "amazonwebservices/amazonwebservices-original-wordmark"),
   tech("Tailwind", "tailwindcss/tailwindcss-original", ["Tailwind CSS"]),
   tech("Python", "python/python-original"),
   tech("Git", "git/git-original"),
@@ -57,6 +53,10 @@ export const technologies: Technology[] = [
   tech("Bootstrap", "bootstrap/bootstrap-original"),
   tech("Material UI", "materialui/materialui-original", ["MUI"]),
   tech("VS Code", "vscode/vscode-original"),
+  tech("WordPress", "wordpress/wordpress-plain"),
+  tech("Jira", "jira/jira-original"),
+  tech("Slack", "slack/slack-original"),
+  tech("Trello", "trello/trello-plain"),
 ];
 
 /** Built once, not per render — this is called for every tag on the page. */

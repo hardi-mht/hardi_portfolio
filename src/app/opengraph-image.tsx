@@ -37,10 +37,10 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 128, fontWeight: 700, color: "#f4f4f5", lineHeight: 1 }}>
-            Hardi
+            {profile.firstName}
           </div>
           <div style={{ display: "flex", fontSize: 128, fontWeight: 700, color: "#22d3ee", lineHeight: 1 }}>
-            Mehta
+            {profile.lastName}
           </div>
         </div>
 

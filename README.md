@@ -1,6 +1,7 @@
-# Hardi Mehta — Portfolio
+# Hardi Shah — Portfolio
 
-Personal site for Hardi Mehta, Senior Software Engineer. A single scroll-driven
+Personal site for Hardi Shah, full-stack engineer and founder of CodeDharma. A
+single scroll-driven
 page — hero → about → services → skills → experience → projects → education →
 contact — with the long detail on `/experience` and `/projects/<id>`.
 
@@ -110,7 +111,7 @@ The hero, About and contact sections each use a 3D-rendered illustration from
 carry their own backgrounds, so they are placed without a card or border —
 anything added around them competes with the artwork.
 
-`public/hardi-mehta.jpg` is a photograph, currently unused: the illustrations
+`public/hardi-shah.jpg` is a photograph, currently unused: the illustrations
 took both slots it was a candidate for.
 
 ## Still to add
@@ -120,7 +121,7 @@ took both slots it was a candidate for.
   to loop.
 - Repo / live links for the personal projects in `src/content/projects.ts`.
   Cards omit their link row while `links` is empty.
-- The production domain, currently `https://hardimehta.dev` in
+- The production domain, currently `https://hardi.neelshah.co` in
   `src/app/layout.tsx`, `sitemap.ts` and `robots.ts`.
 - A GitHub URL in `src/content/profile.ts`. While `github` is empty the hero
   and footer omit that icon rather than linking to a guess.
