@@ -4,6 +4,7 @@ import { BackLink } from "@/components/ui/BackLink";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects, projectLabel } from "@/content/projects";
 import { Chip } from "@/components/ui/Chip";
+import { openGraph } from "@/lib/metadata";
 import { Footer } from "@/components/layout/Footer";
 
 type Params = { params: Promise<{ id: string }> };
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: project.title,
     description: project.tagline,
+    openGraph: openGraph(`/projects/${project.id}/`),
   };
 }
 

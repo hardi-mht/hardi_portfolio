@@ -3,12 +3,16 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { BackLink } from "@/components/ui/BackLink";
 import { experience, education } from "@/content/experience";
 import { Chip } from "@/components/ui/Chip";
+import { openGraph } from "@/lib/metadata";
 import { Footer } from "@/components/layout/Footer";
+
+const description =
+  "Full role history — CodeDharma, freelance client work, AppVentory and the companies before them: ownership, architecture decisions and the systems other people build on.";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description:
-    "Full role history — CodeDharma, freelance client work, AppVentory and the companies before them: ownership, architecture decisions and the systems other people build on.",
+  description,
+  openGraph: openGraph("/experience/"),
 };
 
 /**

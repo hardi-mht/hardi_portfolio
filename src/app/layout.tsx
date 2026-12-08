@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
 import { profile } from "@/content/profile";
+import { openGraph } from "@/lib/metadata";
 import { ScrollProvider } from "@/components/layout/ScrollProvider";
 import { Nav } from "@/components/layout/Nav";
 import { Preloader } from "@/components/layout/Preloader";
@@ -59,18 +60,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name }],
   creator: profile.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    siteName: profile.name,
-    title: `${profile.name} — ${profile.titleShort}`,
-    description,
-  },
+  openGraph: openGraph("/"),
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.title}`,
-    description,
   },
   robots: { index: true, follow: true },
 };
